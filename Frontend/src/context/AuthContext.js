@@ -67,3 +67,8 @@ export const AuthProvider = ({ children }) => {
       };
     }
   };
+
+  const logout = () => {
+    localStorage.removeItem('currentUser');
+    setUser(null);
+  };
