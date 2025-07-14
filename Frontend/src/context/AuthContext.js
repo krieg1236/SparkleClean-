@@ -49,3 +49,21 @@ export const AuthProvider = ({ children }) => {
       };
     }
   };
+
+  const register = async (userData) => {
+    try {
+      const response = await auth.register(userData);
+      const { user, token } = response;
+
+      localStorage.setItem('token', token);
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      setUser(user);
+
+      return { success: true, user };
+    } catch (error) {
+      return {
+        success: false,
+        error: error.response?.data?.message || 'Registration failed'
+      };
+    }
+  };
