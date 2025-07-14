@@ -72,3 +72,35 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('currentUser');
     setUser(null);
   };
+
+  const updateProfile = async (profileData) => {
+    try {
+      const updatedUser = { ...user, ...profileData };
+      localStorage.setItem('currentUser', JSON.stringify(updatedUser));
+      setUser(updatedUser);
+      return { success: true, user: updatedUser };
+    } catch (error) {
+      return {
+        success: false,
+        error: error.response?.data?.message || 'Profile update failed'
+      };
+    }
+  };
+
+  const value = {
+    user,
+    login,
+    register,
+    logout,
+    updateProfile,
+    loading,
+    isAuthenticated: !!user,
+    isAdmin: user?.isAdmin || false
+  };
+
+  return (
+    <AuthContext.Provider value={value}>
+      {!loading && children}
+    </AuthContext.Provider>
+  );
+};
