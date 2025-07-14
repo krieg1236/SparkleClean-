@@ -31,3 +31,21 @@ export const AuthProvider = ({ children }) => {
 
     checkAuth();
   }, []);
+
+  const login = async (email, password) => {
+    try {
+      const response = await auth.login({ email, password });
+      const { user, token } = response;
+
+      localStorage.setItem('token', token);
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      setUser(user);
+
+      return { success: true, user };
+    } catch (error) {
+      return {
+        success: false,
+        error: error.response?.data?.message || 'Login failed'
+      };
+    }
+  };
