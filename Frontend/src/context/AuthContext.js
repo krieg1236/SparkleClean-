@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { auth } from '../utils/api';
 
 const AuthContext = createContext();
 
@@ -18,12 +19,14 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const checkAuth = async () => {
       try {
+        const token = localStorage.getItem('token');
         const savedUser = localStorage.getItem('currentUser');
         if (token && savedUser) {
           setUser(JSON.parse(savedUser));
         }
       } catch (error) {
         console.error('Error loading saved user:', error);
+        localStorage.removeItem('token');
         localStorage.removeItem('currentUser');
       }
       setLoading(false);
@@ -69,6 +72,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
+    localStorage.removeItem('token');
     localStorage.removeItem('currentUser');
     setUser(null);
   };
