@@ -30,4 +30,24 @@ const AdminDashboard = () => {
     }
   };
 
+  const formatDate = (dateString) => {
+    return new Date(dateString).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  };
+
+  const getStatusColor = (status) => {
+    switch (status) {
+      case 'pending': return '#ffa500';
+      case 'confirmed': return '#4CAF50';
+      case 'completed': return '#2196F3';
+      case 'cancelled': return '#f44336';
+      default: return '#757575';
+    }
+  };
+
 export default AdminDashboard;
