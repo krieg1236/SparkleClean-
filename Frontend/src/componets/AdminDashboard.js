@@ -12,4 +12,22 @@ const AdminDashboard = () => {
     fetchAdminData();
   }, []);
 
+  const fetchAdminData = async () => {
+    try {
+      setLoading(true);
+      const [usersResponse, bookingsResponse] = await Promise.all([
+        api.get('/admin/users'),
+        api.get('/admin/bookings')
+      ]);
+
+      setUsers(usersResponse.data);
+      setBookings(bookingsResponse.data);
+    } catch (err) {
+      setError('Failed to fetch admin data');
+      console.error('Admin data fetch error:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
 export default AdminDashboard;
