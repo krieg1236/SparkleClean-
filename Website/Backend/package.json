@@ -1,0 +1,28 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "migrate": "node -e \"const db = require('./config/db'); const fs = require('fs'); const sql = fs.readFileSync('./database.sql', 'utf8'); db.query(sql).then(() => console.log('Database migrated successfully')).catch(console.error).finally(() => process.exit());\"",
+    "seed": "node -e \"const db = require('./config/db'); const bcrypt = require('bcryptjs'); const hashedPassword = bcrypt.hashSync('admin123', 10); const adminUser = 'INSERT INTO users (name, email, password, is_admin) VALUES (\"Admin User\", \"admin@sparkleclean.com\", \"' + hashedPassword + '\", true) ON DUPLICATE KEY UPDATE id=id;'; const services = 'INSERT INTO services (name, description, price, duration) VALUES (\"Home Cleaning\", \"Complete home cleaning service\", 80.00, 120), (\"Office Cleaning\", \"Professional office cleaning\", 120.00, 180), (\"Move In/Out\", \"Deep cleaning for moving\", 150.00, 240) ON DUPLICATE KEY UPDATE id=id;'; db.query(adminUser).then(() => db.query(services)).then(() => console.log('Database seeded successfully')).catch(console.error).finally(() => process.exit());\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.14.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
