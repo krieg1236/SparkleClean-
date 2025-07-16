@@ -16,17 +16,13 @@ User stories or tasks:
 - [5] **Real-time Tracking Cleaning Appointments** | Priority: 30 | Estimate: 3 days 
 
 In progress:
-* Task-2 (developer name or initials), date started
-* ...
+* Task-4: Manage Booking Calendar
+* Task-5: Real-time Tracking Cleaning Appointments
 
 Completed:
-* Task-3 (developer name or initials), date completed
-* ...
+* Task-1: Browse Clean
+* Task-2: Support Billing and Invoicing
+* Task-3: Secure User Registration and Login
 
 ### Burn Down for iteration-1 (see chapter 4):
-Update this at least once per week
-* 4 weeks left, xx days of estimated amount of work 
-* 2 weeks left, xx days
-* 1 weeks left, xx days
-* 0 weeks left, xx days
-* Actual Velocity: ?? 
+* Actual Velocity: 4 * 3 * 0.9 = 10.8 days
