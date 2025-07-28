@@ -14,4 +14,4 @@ router.get('/users', adminController.getRecentUsers);
 // Get recent bookings
 router.get('/bookings', adminController.getRecentBookings);
 
-module.exports = router;
+module.exports = router; 
