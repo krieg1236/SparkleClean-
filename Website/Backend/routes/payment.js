@@ -10,4 +10,4 @@ router.post('/', paymentController.createPayment);
 router.get('/:id', paymentController.getPaymentById);
 router.put('/:id/status', paymentController.updatePaymentStatus);
 
-module.exports = router;
+module.exports = router; 
