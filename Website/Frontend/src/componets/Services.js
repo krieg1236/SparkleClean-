@@ -9,10 +9,13 @@ import {
   faTools,
   faWindowMaximize
 } from '@fortawesome/free-solid-svg-icons';
+import { reviews } from '../utils/api';
 
 const Services = () => {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [reviewsLoading, setReviewsLoading] = useState(true);
+  const [allReviews, setAllReviews] = useState([]);
   const [activeAccordion, setActiveAccordion] = useState(null);
   const testimonialsScrollRef = useRef(null);
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
@@ -99,16 +102,48 @@ const Services = () => {
       setServices(defaultServices);
     } catch (error) {
       console.error('Error fetching services:', error);
-      // Fallback to default services
       setServices(defaultServices);
     } finally {
       setLoading(false);
     }
   }, [defaultServices]);
 
+  const fetchAllReviews = useCallback(async () => {
+    try {
+      setReviewsLoading(true);
+      const allServiceReviews = [];
+      
+      // Fetch reviews for each service
+      for (const service of defaultServices) {
+        try {
+          const serviceReviews = await reviews.getByService(service.id);
+          if (serviceReviews.reviews && serviceReviews.reviews.length > 0) {
+            allServiceReviews.push(...serviceReviews.reviews);
+          }
+        } catch (error) {
+          // Service might not have reviews yet, continue
+          console.log(`No reviews for service ${service.id}`);
+        }
+      }
+      
+      // Sort reviews by date (newest first) and take the most recent ones
+      const sortedReviews = allServiceReviews
+        .sort((a, b) => new Date(b.review_date) - new Date(a.review_date))
+        .slice(0, 10); // Show max 10 reviews
+      
+      setAllReviews(sortedReviews);
+    } catch (error) {
+      console.error('Error fetching reviews:', error);
+      setAllReviews([]);
+    } finally {
+      setReviewsLoading(false);
+    }
+  }, [defaultServices]);
+
   useEffect(() => {
     fetchServices();
-  }, [fetchServices]);
+    fetchAllReviews();
+  }, [fetchServices, fetchAllReviews]);
 
   const faqData = [
     {
@@ -133,7 +168,8 @@ const Services = () => {
     }
   ];
 
-  const testimonials = [
+  // Fallback testimonials if no real reviews are available
+  const fallbackTestimonials = [
     {
       id: 1,
       rating: 5,
@@ -175,6 +211,19 @@ const Services = () => {
       avatar: "👩‍🌾"
     }
   ];
+
+  // Use real reviews if available, otherwise fallback to static testimonials
+  const testimonials = allReviews.length > 0 
+    ? allReviews.map((review, index) => ({
+        id: review.id,
+        rating: review.rating,
+        text: review.comment,
+        author: review.user_name || 'Anonymous',
+        role: 'Customer',
+        avatar: ['👩‍🦰', '👨‍💼', '👩‍🎓', '👨‍🔧', '👩‍🌾', '👨‍👩‍👧‍👦', '👩‍💻', '👨‍🏫'][index % 8],
+        review_date: review.review_date
+      }))
+    : fallbackTestimonials;
 
   const servicesToDisplay = services.length > 0 ? services : defaultServices;
 
@@ -375,43 +424,64 @@ const Services = () => {
               <h2>What They Say After Using Our Service</h2>
               <p>Hear from our satisfied customers about their experience</p>
             </div>
-            <div className="testimonials-navigation">
-              <button 
-                className={`nav-arrow nav-left ${currentTestimonialIndex === 0 ? 'disabled' : ''}`}
-                onClick={scrollTestimonialsLeft}
-                disabled={currentTestimonialIndex === 0}
-              >
-                ←
-              </button>
-              <button 
-                className={`nav-arrow nav-right ${currentTestimonialIndex >= testimonials.length - 3 ? 'disabled' : ''}`}
-                onClick={scrollTestimonialsRight}
-                disabled={currentTestimonialIndex >= testimonials.length - 3}
-              >
-                →
-              </button>
-            </div>
+            {!reviewsLoading && testimonials.length > 0 && (
+              <div className="testimonials-navigation">
+                <button 
+                  className={`nav-arrow nav-left ${currentTestimonialIndex === 0 ? 'disabled' : ''}`}
+                  onClick={scrollTestimonialsLeft}
+                  disabled={currentTestimonialIndex === 0}
+                >
+                  ←
+                </button>
+                <button 
+                  className={`nav-arrow nav-right ${currentTestimonialIndex >= testimonials.length - 3 ? 'disabled' : ''}`}
+                  onClick={scrollTestimonialsRight}
+                  disabled={currentTestimonialIndex >= testimonials.length - 3}
+                >
+                  →
+                </button>
+              </div>
+            )}
           </div>
           <div className="testimonials-carousel-container">
-            <div className="testimonials-carousel" ref={testimonialsScrollRef}>
-              {testimonials.map((testimonial) => (
-                <div key={testimonial.id} className="testimonial-card">
-                  <div className="testimonial-rating">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <span key={i} className="star">⭐</span>
-                    ))}
-                  </div>
-                  <p className="testimonial-text">"{testimonial.text}"</p>
-                  <div className="testimonial-author">
-                    <div className="author-avatar">{testimonial.avatar}</div>
-                    <div className="author-info">
-                      <h4>{testimonial.author}</h4>
-                      <p>{testimonial.role}</p>
+            {reviewsLoading ? (
+              <div className="testimonials-loading">
+                <div className="loading-spinner">
+                  <div className="loading"></div>
+                </div>
+                <p>Loading customer reviews...</p>
+              </div>
+            ) : testimonials.length > 0 ? (
+              <div className="testimonials-carousel" ref={testimonialsScrollRef}>
+                {testimonials.map((testimonial) => (
+                  <div key={testimonial.id} className="testimonial-card">
+                    <div className="testimonial-rating">
+                      {[...Array(testimonial.rating)].map((_, i) => (
+                        <span key={i} className="star">⭐</span>
+                      ))}
+                    </div>
+                    <p className="testimonial-text">"{testimonial.text}"</p>
+                    <div className="testimonial-author">
+                      <div className="author-avatar">{testimonial.avatar}</div>
+                      <div className="author-info">
+                        <h4>{testimonial.author}</h4>
+                        <p>{testimonial.role}</p>
+                        {testimonial.review_date && (
+                          <small className="review-date">
+                            {new Date(testimonial.review_date).toLocaleDateString()}
+                          </small>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="no-reviews-message">
+                <p>No reviews yet. Be the first to share your experience!</p>
+                <Link to="/register" className="btn btn-primary">Book Now & Review</Link>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -985,6 +1055,62 @@ const Services = () => {
           color: var(--text-secondary);
           font-size: 0.8rem;
           margin: 0;
+        }
+
+        .review-date {
+          color: var(--text-secondary);
+          font-size: 0.75rem;
+          opacity: 0.8;
+          margin-top: 0.25rem;
+          display: block;
+        }
+
+        .testimonials-loading {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 4rem 0;
+          text-align: center;
+        }
+
+        .testimonials-loading .loading-spinner {
+          margin-bottom: 1rem;
+        }
+
+        .testimonials-loading p {
+          color: var(--text-secondary);
+          font-size: 1.1rem;
+        }
+
+        .no-reviews-message {
+          text-align: center;
+          padding: 4rem 0;
+          background: rgba(255, 255, 255, 0.8);
+          border-radius: var(--radius-xl);
+          border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .no-reviews-message p {
+          color: var(--text-secondary);
+          font-size: 1.1rem;
+          margin-bottom: 2rem;
+        }
+
+        .no-reviews-message .btn {
+          display: inline-block;
+          padding: 0.75rem 1.5rem;
+          background: var(--primary-color);
+          color: white;
+          text-decoration: none;
+          border-radius: var(--radius-lg);
+          font-weight: 600;
+          transition: all 0.3s ease;
+        }
+
+        .no-reviews-message .btn:hover {
+          background: var(--primary-dark);
+          transform: translateY(-2px);
         }
 
         /* Responsive Design */
