@@ -54,7 +54,7 @@ const PaymentSuccess = () => {
           <div className="confirmation-details">
             <div className="confirmation-card">
               <h2>Booking Confirmation</h2>
-
+              
               <div className="confirmation-number">
                 <span>Confirmation #:</span>
                 <strong>{booking.id.toString().padStart(6, '0')}</strong>
@@ -65,7 +65,7 @@ const PaymentSuccess = () => {
                   <span className="detail-label">Service:</span>
                   <span className="detail-value">{service.name}</span>
                 </div>
-
+                
                 <div className="detail-item">
                   <span className="detail-label">Date:</span>
                   <span className="detail-value">
@@ -77,7 +77,7 @@ const PaymentSuccess = () => {
                     })}
                   </span>
                 </div>
-
+                
                 <div className="detail-item">
                   <span className="detail-label">Time:</span>
                   <span className="detail-value">
@@ -87,22 +87,22 @@ const PaymentSuccess = () => {
                     })}
                   </span>
                 </div>
-
+                
                 <div className="detail-item">
                   <span className="detail-label">Duration:</span>
                   <span className="detail-value">{service.duration} minutes</span>
                 </div>
-
+                
                 {booking.address && (
                   <div className="detail-item">
                     <span className="detail-label">Address:</span>
                     <span className="detail-value">{booking.address}</span>
                   </div>
                 )}
-
+                
                 <div className="detail-item">
                   <span className="detail-label">Amount Paid:</span>
-                  <span className="detail-value amount">${payment.amount}</span>
+                  <span className="detail-value amount">${parseFloat(payment.amount).toFixed(2)}</span>
                 </div>
               </div>
             </div>
@@ -117,7 +117,7 @@ const PaymentSuccess = () => {
                     <p>You'll receive a confirmation email with all booking details within the next few minutes.</p>
                   </div>
                 </div>
-
+                
                 <div className="step-item">
                   <div className="step-number">2</div>
                   <div className="step-content">
@@ -125,7 +125,7 @@ const PaymentSuccess = () => {
                     <p>Our cleaning team will be assigned to your booking and you'll receive their contact information.</p>
                   </div>
                 </div>
-
+                
                 <div className="step-item">
                   <div className="step-number">3</div>
                   <div className="step-content">
@@ -184,4 +184,4 @@ const PaymentSuccess = () => {
   );
 };
 
-export default PaymentSuccess;
+export default PaymentSuccess; 
