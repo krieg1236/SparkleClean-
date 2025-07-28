@@ -25,12 +25,22 @@ const Navbar = () => {
           <span className="logo-text">SparkleClean</span>
         </Link>
         <nav className="nav-desktop">
-          <Link to="/" className="nav-link">Home</Link>
-          <Link to="/services" className="nav-link">Services</Link>
-          <Link to="/about" className="nav-link">About</Link>
-          <Link to="/contact" className="nav-link">Contact</Link>
-          {isAuthenticated && <Link to="/dashboard" className="nav-link">Dashboard</Link>}
-          {isAdmin && <Link to="/admin" className="nav-link">Admin</Link>}
+          {isAdmin ? (
+            <>
+              <Link to="/tracking" className="nav-link">Tracking</Link>
+              <Link to="/admin" className="nav-link">Admin</Link>
+            </>
+          ) : (
+            <>
+              <Link to="/" className="nav-link">Home</Link>
+              <Link to="/services" className="nav-link">Services</Link>
+              <Link to="/about" className="nav-link">About</Link>
+              <Link to="/contact" className="nav-link">Contact</Link>
+              {isAuthenticated && <Link to="/dashboard" className="nav-link">Dashboard</Link>}
+              {isAuthenticated && <Link to="/calendar" className="nav-link">Calendar</Link>}
+              {isAuthenticated && <Link to="/tracking" className="nav-link">Tracking</Link>}
+            </>
+          )}
         </nav>
         <div className="auth-buttons">
           {isAuthenticated ? (
@@ -50,12 +60,22 @@ const Navbar = () => {
       </div>
       {isMenuOpen && (
         <nav className="nav-mobile">
-          <Link to="/" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>Home</Link>
-          <Link to="/services" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>Services</Link>
-          <Link to="/about" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>About</Link>
-          <Link to="/contact" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>Contact</Link>
-          {isAuthenticated && <Link to="/dashboard" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>Dashboard</Link>}
-          {isAdmin && <Link to="/admin" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>Admin</Link>}
+          {isAdmin ? (
+            <>
+              <Link to="/tracking" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>Tracking</Link>
+              <Link to="/admin" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>Admin</Link>
+            </>
+          ) : (
+            <>
+              <Link to="/" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>Home</Link>
+              <Link to="/services" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>Services</Link>
+              <Link to="/about" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>About</Link>
+              <Link to="/contact" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>Contact</Link>
+              {isAuthenticated && <Link to="/dashboard" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>Dashboard</Link>}
+              {isAuthenticated && <Link to="/calendar" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>Calendar</Link>}
+              {isAuthenticated && <Link to="/tracking" className="nav-link-mobile" onClick={() => setIsMenuOpen(false)}>Tracking</Link>}
+            </>
+          )}
           {isAuthenticated ? (
             <button onClick={() => { handleLogout(); setIsMenuOpen(false); }} className="nav-link-mobile logout-btn">Logout</button>
           ) : (
