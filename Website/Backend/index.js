@@ -16,6 +16,9 @@ const notificationRoutes = require('./routes/notifications');
 
 const app = express();
 
+// Trust proxy for HTTPS termination
+app.set('trust proxy', true);
+
 // Security middleware
 app.use(securityMiddleware.helmet);
 app.use(securityMiddleware.cors);
