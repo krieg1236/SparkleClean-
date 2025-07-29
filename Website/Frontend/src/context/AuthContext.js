@@ -37,18 +37,28 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
+      // Clear any existing auth data first
+      localStorage.removeItem('token');
+      localStorage.removeItem('currentUser');
+
       const response = await auth.login({ email, password });
       const { user, token } = response;
 
+      // Store new auth data
       localStorage.setItem('token', token);
       localStorage.setItem('currentUser', JSON.stringify(user));
       setUser(user);
 
       return { success: true, user };
     } catch (error) {
+      // Clear any partial auth data on error
+      localStorage.removeItem('token');
+      localStorage.removeItem('currentUser');
+      setUser(null);
+
       return {
         success: false,
-        error: error.response?.data?.message || 'Login failed'
+        error: error.userMessage || error.message || 'Login failed'
       };
     }
   };
@@ -66,15 +76,25 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       return {
         success: false,
-        error: error.response?.data?.message || 'Registration failed'
+        error: error.userMessage || error.message || 'Registration failed'
       };
     }
   };
 
   const logout = () => {
+    // Clear all authentication data
     localStorage.removeItem('token');
     localStorage.removeItem('currentUser');
+    localStorage.removeItem('pendingBooking');
+
+    // Clear any other user-related data
+    sessionStorage.clear();
+
+    // Reset user state
     setUser(null);
+
+    // Force a page reload to clear any cached state
+    window.location.href = '/';
   };
 
   const updateProfile = async (profileData) => {
