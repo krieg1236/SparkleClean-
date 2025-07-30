@@ -4,12 +4,12 @@ const Service = require('../models/Service');
 
 exports.createPayment = async (req, res) => {
   try {
-    const {
-      booking_id,
-      amount,
-      payment_method,
-      cardholder_name,
-      email
+    const { 
+      booking_id, 
+      amount, 
+      payment_method, 
+      cardholder_name, 
+      email 
     } = req.body;
 
     // Check if booking exists and belongs to user
@@ -52,10 +52,10 @@ exports.createPayment = async (req, res) => {
     });
 
     const payment = await Payment.findById(paymentId);
-
+    
     // Update booking status to confirmed
     await Booking.updateStatus(booking_id, 'confirmed');
-
+    
     res.status(201).json(payment);
   } catch (error) {
     console.error('Create payment error:', error);
@@ -87,7 +87,7 @@ exports.updatePaymentStatus = async (req, res) => {
   try {
     const { status } = req.body;
     const payment = await Payment.findById(req.params.id);
-
+    
     if (!payment) {
       return res.status(404).json({ message: 'Payment not found' });
     }
@@ -113,4 +113,4 @@ exports.updatePaymentStatus = async (req, res) => {
     console.error('Update payment error:', error);
     res.status(500).json({ message: 'Error updating payment status' });
   }
-};
+}; 

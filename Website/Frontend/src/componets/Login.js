@@ -13,6 +13,19 @@ const Login = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
 
+  // Clear form and redirect if already logged in
+  React.useEffect(() => {
+    if (user) {
+      navigate('/dashboard');
+    }
+  }, [user, navigate]);
+
+  // Clear form data when component mounts
+  React.useEffect(() => {
+    setFormData({ email: '', password: '' });
+    setError('');
+  }, []);
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -26,11 +39,15 @@ const Login = () => {
     setError('');
 
     const result = await login(formData.email, formData.password);
-    
+
     if (result.success) {
+      // Clear form data on successful login
+      setFormData({ email: '', password: '' });
       navigate('/dashboard');
     } else {
       setError(result.error);
+      // Clear password field on error
+      setFormData(prev => ({ ...prev, password: '' }));
     }
     
     setLoading(false);
