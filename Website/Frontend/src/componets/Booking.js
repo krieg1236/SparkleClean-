@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import axios from 'axios';
+import { services, bookings } from '../utils/api';
+import { useAuth } from '../context/AuthContext';
 import './Booking.css';
 
 const Booking = () => {
   const navigate = useNavigate();
-  const [services, setServices] = useState([]);
+  const { user } = useAuth();
+  const [servicesList, setServicesList] = useState([]);
   const [selectedService, setSelectedService] = useState('');
   const [bookingDate, setBookingDate] = useState('');
   const [bookingTime, setBookingTime] = useState('');
@@ -23,8 +25,8 @@ const Booking = () => {
 
   const fetchServices = async () => {
     try {
-      const response = await axios.get('/api/services');
-      setServices(response.data);
+      const servicesData = await services.getAll();
+      setServicesList(servicesData);
     } catch (error) {
       console.error('Error fetching services:', error);
       toast.error('Failed to load services');
@@ -34,10 +36,25 @@ const Booking = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!user) {
+      toast.error('Please log in to book a service');
+      navigate('/login');
+      return;
+    }
+
     if (!selectedService || !bookingDate || !bookingTime) {
       toast.error('Please fill in all required fields');
       return;
     }
+
+    console.log('Submitting booking with data:', {
+      service_id: selectedService,
+      booking_date: bookingDate,
+      booking_time: bookingTime,
+      address: formData.address,
+      special_instructions: formData.specialInstructions,
+      contact_phone: formData.contactPhone
+    });
 
     setLoading(true);
     try {
@@ -50,14 +67,13 @@ const Booking = () => {
         contact_phone: formData.contactPhone
       };
 
-      const response = await axios.post('/api/bookings', bookingData, {
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        }
-      });
+      console.log('Calling bookings.create with:', bookingData);
+      const response = await bookings.create(bookingData);
+      console.log('Booking created successfully:', response);
 
       toast.success('Booking created successfully!');
-      navigate('/payment', { state: { booking: response.data } });
+      console.log('Navigating to payment page...');
+      navigate('/payment', { state: { booking: response } });
     } catch (error) {
       console.error('Error creating booking:', error);
       toast.error(error.response?.data?.message || 'Failed to create booking');
@@ -75,6 +91,23 @@ const Booking = () => {
 
   // Get minimum date (today)
   const today = new Date().toISOString().split('T')[0];
+
+  // Check if user is logged in
+  if (!user) {
+    return (
+      <div className="booking-page">
+        <div className="container">
+          <div className="auth-required">
+            <h2>Authentication Required</h2>
+            <p>Please log in to book a cleaning service.</p>
+            <button onClick={() => navigate('/login')} className="btn btn-primary">
+              Go to Login
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="booking-page">
@@ -97,9 +130,9 @@ const Booking = () => {
                   required
                 >
                   <option value="">Choose a service...</option>
-                  {services.map((service) => (
+                  {servicesList.map((service) => (
                     <option key={service.id} value={service.id}>
-                      {service.name} - ${service.price} ({service.duration} minutes)
+                      {service.name} - ${parseFloat(service.price).toFixed(2)} ({service.duration} minutes)
                     </option>
                   ))}
                 </select>
@@ -231,4 +264,3 @@ const Booking = () => {
 };
 
 export default Booking;
-
