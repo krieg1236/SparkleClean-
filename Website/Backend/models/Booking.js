@@ -50,6 +50,17 @@ class Booking {
     `, [serviceId, bookingDate, bookingTime]);
     return rows[0].count === 0;
   }
+
+  static async findAll() {
+    const [rows] = await db.execute(`
+      SELECT b.*, s.name as service_name, s.price, s.duration, u.name as user_name, u.email
+      FROM bookings b
+      JOIN services s ON b.service_id = s.id
+      JOIN users u ON b.user_id = u.id
+      ORDER BY b.booking_date DESC, b.booking_time DESC
+    `);
+    return rows;
+  }
 }
 
 module.exports = Booking;
