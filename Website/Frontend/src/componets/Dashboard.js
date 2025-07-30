@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { bookings as bookingsApi } from '../utils/api';
+import { bookings as bookingsApi, reviews } from '../utils/api';
+import ReviewForm from './ReviewForm';
 import './Dashboard.css';
 
 function Dashboard() {
   const { user } = useAuth();
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [showReviewForm, setShowReviewForm] = useState(false);
+  const [selectedBooking, setSelectedBooking] = useState(null);
+  const [bookingReviews, setBookingReviews] = useState({});
 
   useEffect(() => {
     fetchBookings();
@@ -14,15 +18,83 @@ function Dashboard() {
 
   const fetchBookings = async () => {
     try {
-      // Fetch real bookings from backend
-      const realBookings = await bookingsApi.getAll();
+      // Fetch only the current user's bookings from backend
+      const realBookings = await bookingsApi.getUserBookings();
       setBookings(realBookings);
+
+      // Fetch reviews for completed bookings
+      const reviewsData = {};
+      for (const booking of realBookings) {
+        if (booking.status === 'completed') {
+          try {
+            const review = await reviews.getByBooking(booking.id);
+            if (review) {
+              reviewsData[booking.id] = review;
+            }
+          } catch (error) {
+            // Review doesn't exist yet
+          }
+        }
+      }
+      setBookingReviews(reviewsData);
     } catch (error) {
       console.error('Error fetching bookings:', error);
       setBookings([]);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleViewDetails = (booking) => {
+    // For now, show booking details in an alert
+    // In a real app, this would navigate to a detailed view or open a modal
+    const details = `
+Booking Details:
+- Service: ${booking.service_name}
+- Date: ${new Date(booking.booking_date).toLocaleDateString()}
+- Time: ${booking.booking_time || 'TBD'}
+- Status: ${booking.status}
+- Price: $${booking.price ? parseFloat(booking.price).toFixed(2) : 'TBD'}
+- Address: ${booking.address || 'Not specified'}
+${booking.special_instructions ? `- Special Instructions: ${booking.special_instructions}` : ''}
+    `;
+    alert(details);
+  };
+
+  const handleCancelBooking = async (bookingId) => {
+    if (window.confirm('Are you sure you want to cancel this booking?')) {
+      try {
+        // Call the API to cancel the booking
+        await bookingsApi.cancel(bookingId);
+        // Refresh the bookings list
+        fetchBookings();
+        alert('Booking cancelled successfully!');
+      } catch (error) {
+        console.error('Error cancelling booking:', error);
+        alert('Failed to cancel booking. Please try again.');
+      }
+    }
+  };
+
+  const handleReviewBooking = (booking) => {
+    setSelectedBooking(booking);
+    setShowReviewForm(true);
+  };
+
+  const handleReviewSubmitted = () => {
+    fetchBookings(); // Refresh to show the new review
+  };
+
+  const handleGeneralReview = () => {
+    // Create a dummy booking for general review
+    const dummyBooking = {
+      id: 'general',
+      service_name: 'General Service',
+      booking_date: new Date().toISOString().split('T')[0],
+      booking_time: 'N/A'
+    };
+    setSelectedBooking(dummyBooking);
+    setShowReviewForm(true);
   };
 
   if (loading) {
@@ -71,14 +143,19 @@ function Dashboard() {
                 <div className="stat-card">
                   <div className="stat-icon">⭐</div>
                   <div className="stat-info">
-                    <h3>4.2</h3>
+                    <h3>
+                      {Object.keys(bookingReviews).length > 0
+                        ? (Object.values(bookingReviews).reduce((sum, review) => sum + review.rating, 0) / Object.values(bookingReviews).length).toFixed(1)
+                        : 'N/A'
+                      }
+                    </h3>
                     <p>Average Rating</p>
                   </div>
                 </div>
                 <div className="stat-card">
                   <div className="stat-icon">💰</div>
                   <div className="stat-info">
-                    <h3>${bookings.reduce((sum, booking) => sum + (booking.price || 0), 0)}</h3>
+                    <h3>${bookings.reduce((sum, booking) => sum + parseFloat(booking.price || 0), 0).toFixed(2)}</h3>
                     <p>Total Spent</p>
                   </div>
                 </div>
@@ -96,7 +173,7 @@ function Dashboard() {
             <div className="bookings-section">
               <div className="section-header">
                 <h2>📅 Recent Bookings</h2>
-                <a href="/book" className="btn btn-primary">Book New Service</a>
+                <a href="/booking" className="btn btn-primary">Book New Service</a>
               </div>
 
               {bookings.length === 0 ? (
@@ -124,14 +201,44 @@ function Dashboard() {
                             {booking.status}
                           </div>
                           <div className="booking-price">
-                            ${booking.price || 'TBD'}
+                            ${booking.price ? parseFloat(booking.price).toFixed(2) : 'TBD'}
                           </div>
                         </div>
                       </div>
                       <div className="booking-actions">
-                        <button className="btn-link">View Details</button>
+                        <button
+                          className="btn-link"
+                          onClick={() => handleViewDetails(booking)}
+                        >
+                          View Details
+                        </button>
                         {booking.status === 'pending' && (
-                          <button className="btn-link danger">Cancel</button>
+                          <button
+                            className="btn-link danger"
+                            onClick={() => handleCancelBooking(booking.id)}
+                          >
+                            Cancel
+                          </button>
+                        )}
+                        {booking.status === 'completed' && !bookingReviews[booking.id] && (
+                          <button
+                            className="btn-link primary"
+                            onClick={() => handleReviewBooking(booking)}
+                          >
+                            Rate & Review
+                          </button>
+                        )}
+                        {booking.status === 'completed' && bookingReviews[booking.id] && (
+                          <div className="review-display">
+                            <div className="stars">
+                              {[1, 2, 3, 4, 5].map(star => (
+                                <span key={star} className={`star ${star <= bookingReviews[booking.id].rating ? 'filled' : ''}`}>
+                                  ★
+                                </span>
+                              ))}
+                            </div>
+                            <p className="review-comment">{bookingReviews[booking.id].comment}</p>
+                          </div>
                         )}
                       </div>
                     </div>
@@ -149,7 +256,7 @@ function Dashboard() {
                   <h3>Browse Services</h3>
                   <p>Explore our cleaning services</p>
                 </a>
-                <a href="/book" className="action-card">
+                <a href="/booking" className="action-card">
                   <div className="action-icon">📅</div>
                   <h3>Book Now</h3>
                   <p>Schedule a new cleaning</p>
@@ -159,7 +266,7 @@ function Dashboard() {
                   <h3>Contact Us</h3>
                   <p>Get help or ask questions</p>
                 </a>
-                <div className="action-card">
+                <div className="action-card" onClick={handleGeneralReview}>
                   <div className="action-icon">⭐</div>
                   <h3>Leave Review</h3>
                   <p>Rate your experience</p>
@@ -169,6 +276,18 @@ function Dashboard() {
           </div>
         </div>
       </div>
+
+      {/* Review Form Modal */}
+      {showReviewForm && selectedBooking && (
+        <ReviewForm
+          booking={selectedBooking}
+          onReviewSubmitted={handleReviewSubmitted}
+          onClose={() => {
+            setShowReviewForm(false);
+            setSelectedBooking(null);
+          }}
+        />
+      )}
     </div>
   );
 }

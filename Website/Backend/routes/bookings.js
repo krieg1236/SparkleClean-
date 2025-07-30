@@ -8,7 +8,9 @@ router.use(auth);
 
 router.post('/', bookingController.createBooking);
 router.get('/', bookingController.getUserBookings);
+router.get('/all', bookingController.getAllBookings);
 router.get('/:id', bookingController.getBookingById);
 router.post('/:id/cancel', bookingController.cancelBooking);
+router.put('/:id/status', bookingController.updateBookingStatus);
 
 module.exports = router;
