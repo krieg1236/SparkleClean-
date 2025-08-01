@@ -1,10 +1,4 @@
-
-How to edit this: test-2025
-* Option-1 (tested and worked ok): PyCharm supports editing of these .md files. Then you need to push to the main branch or make a pull request.
-* Option-2 (tested ok): Edit and commit it directly on github. Then any local repo copies will need to be "updated
-
 # SparkleClean – Smart Cleaning Service Booking and Management Platform with Cloud Integration
-
 
 ## Project Overview
 SparkleClean is a booking management application designed to help individual cleaners and cleaning companies manage their appointments, payments, and client communication efficiently. It also provides customers with a user-friendly platform to easily book, track, and review cleaning services.
@@ -17,14 +11,13 @@ It is recommended to complete this assignment in a group of 2-4 students.
 3. Naing Phone Pyae
 4. Nang Kaung Shan Kham
 
-
-# Project planning BEFORE iteration-1, (see chapters 1-3)
-Checklist/TODOs: 
+# Project planning BEFORE iteration-1, (see chapters 1–3)
+Checklist/TODOs:
 * Update the following during each week prac session
-* github entry timestamp is BEFORE the iteration-1
+* GitHub entry timestamp is BEFORE the iteration-1
 * User stories are correct: see p39
 * Must have more user stories than fits into iterations 1 and 2. To practice the priority.
-* [user story title](./user_stories/user_story_01_title.md), priority XX, YY days 
+* [user story title](./user_stories/user_story_01_title.md), priority XX, YY days
 * ...
 
 Total: YY days
@@ -75,41 +68,44 @@ The goal of the **SparkleClean** project is to design and implement a cloud-powe
 
 | Priority | User Story                                                                                     |
 |----------|------------------------------------------------------------------------------------------------|
-| High     | As a cleaning service provider, I want to allow the clients and employees to register and log in securely, so they can access my personalized dashboard.  |
-| High     | As a cleaning service provider, I want to featue available cleaning services to the customers, so that they can browse them    |
-| High     | As a cleaning service provider, I want to manage my booking calendar, so that our employees can keep track of appointments.       |
-| High     | As a cleaning service provider, I want to support payments through the app, so that the customers don’t have to pay in person.      |
-| Medium   | As a cleaning service provider, I want to receive notifications about upcoming appointments, so I don’t miss them.  |
-| Medium   | As a cleaning service provider, I want to track the status of my cleaning appointments and show them in real-time.            |
-| Low      | As a cleaning service provider, I want to see monthly analytics of my bookings and earnings.                     |
-| Low      | As a cleaning service provider, I want to receive ratings and reviews for the cleaning service after completion.                |
-| Low      | As a cleaning service provider, I want to manage my profile including services offered and pricing.     |
+| High     | As a cleaning service provider, I want to allow the clients and employees to register and log in securely, so they can access my personalized dashboard. |
+| High     | As a cleaning service provider, I want to feature available cleaning services to the customers, so that they can browse them |
+| High     | As a cleaning service provider, I want to manage my booking calendar, so that our employees can keep track of appointments. |
+| High     | As a cleaning service provider, I want to support payments through the app, so that the customers don’t have to pay in person. |
+| Medium   | As a cleaning service provider, I want to receive notifications about upcoming appointments, so I don’t miss them. |
+| Medium   | As a cleaning service provider, I want to track the status of my cleaning appointments and show them in real-time. |
+| Low      | As a cleaning service provider, I want to see monthly analytics of my bookings and earnings. |
+| Low      | As a cleaning service provider, I want to receive ratings and reviews for the cleaning service after completion. |
+| Low      | As a cleaning service provider, I want to manage my profile including services offered and pricing. |
 
 ---
 
-## Iteration 1 [3-4 weeks] (Start: DD/MM/2025 - End: DD/MM/2025)
+## Iteration 1 [Week 1–5] (Start: 29/05/2025 – End: 02/07/2025)
 
-Goals: Implement core user authentication, browsing, and booking management functionalities such as calender, real-time status tracking and payment system.
+**Goals**: Implement core user authentication, browsing, and booking management functionalities such as calendar, real-time status tracking and payment system.
 
 1. User registration and login (priority: High)  
 2. Service browsing and selection for customers (priority: Medium)  
-3. Booking calendar management for cleaners (priority: Medium)
-4. Browse cleaning services (priority: Low)
-5. Support billing and invoicing (priority: Low)
+3. Booking calendar management for cleaners (priority: Medium)  
+4. Browse cleaning services (priority: Low)  
+5. Support billing and invoicing (priority: Low)  
 
 **Total estimated effort:** 23 days
 
 ---
 
-## Iteration 2 [3-4 weeks] (Start: DD/MM/YYYY - End: DD/MM/YYYY)
+## Iteration 2 [Week 6–9] (Start: 03/07/2025 – End: 01/08/2025)
 
-Goals: Add payment processing, notifications, and review system.
+**Goals**: Add payment processing, notifications, and review system.
 
-1. Payment gateway integration and invoicing (priority: Medium)  
+1. Cleaner’s Monthly Analytics (priority: Low)  
 2. Appointment notifications and reminders (priority: Medium)  
 3. Reviews and ratings for service providers (priority: Low)  
+4. Filter past appointments (priority: Medium)  
+5. Admin dashboard view (priority: Medium)  
+6. Booking modification (priority: Medium)  
 
-**Total estimated effort:** XX days
+**Total estimated effort:** 28 days
 
 ---
 
@@ -126,7 +122,11 @@ In case of limited resources, these features can be deprioritized:
 ---
 
 # Actual iterations
-1. [Iteration-1](./iteration_1.md)
-2. [Iteration-2](./iteration_2.md)
+1. [Iteration-1](./iteration_1.md)  
+2. [Iteration-2](./iteration_2.md)  
 
+---
 
+## How to edit this: test-2025
+* Option-1 (tested and worked ok): PyCharm supports editing of these .md files. Then you need to push to the main branch or make a pull request.  
+* Option-2 (tested ok): Edit and commit it directly on GitHub. Then any local repo copies will need to be "updated".
