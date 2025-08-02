@@ -12,6 +12,7 @@
 ## 🎯 **Project Objectives**
 
 ### **Primary Goals:**
+
 - Create a professional cleaning service booking platform
 - Implement secure user authentication and authorization
 - Build a complete booking management system
@@ -19,6 +20,7 @@
 - Provide real-time booking tracking and management
 
 ### **Target Users:**
+
 - **Customers**: Book and manage cleaning services
 - **Administrators**: Manage bookings, users, and services
 - **Service Providers**: View and update service status
@@ -28,7 +30,8 @@
 ## 🏗️ **Technical Architecture**
 
 ### **Frontend Architecture:**
-```
+
+```text
 ┌─────────────────────────────────────────┐
 │              Frontend (React.js)        │
 ├─────────────────────────────────────────┤
@@ -41,7 +44,8 @@
 ```
 
 ### **Backend Architecture:**
-```
+
+```text
 ┌─────────────────────────────────────────┐
 │              Backend (Node.js)          │
 ├─────────────────────────────────────────┤
@@ -54,7 +58,8 @@
 ```
 
 ### **Database Architecture:**
-```
+
+```text
 ┌─────────────────────────────────────────┐
 │              Database (MySQL)           │
 ├─────────────────────────────────────────┤
@@ -71,6 +76,7 @@
 ## 💻 **Technology Stack**
 
 ### **Frontend Technologies:**
+
 | Technology | Version | Purpose |
 |------------|---------|---------|
 | **React.js** | 18.x | UI Framework |
@@ -82,6 +88,7 @@
 | **FontAwesome** | 6.x | Icons & UI Elements |
 
 ### **Backend Technologies:**
+
 | Technology | Version | Purpose |
 |------------|---------|---------|
 | **Node.js** | 18.x | Runtime Environment |
@@ -92,6 +99,7 @@
 | **mysql2** | Latest | Database Driver |
 
 ### **Database & Cloud:**
+
 | Technology | Version | Purpose |
 |------------|---------|---------|
 | **MySQL** | 8.0 | Relational Database |
@@ -101,6 +109,7 @@
 | **AWS Elastic Beanstalk** | Latest | Backend Hosting |
 
 ### **Development Tools:**
+
 | Tool | Purpose |
 |------|---------|
 | **Git** | Version Control |
@@ -113,7 +122,7 @@
 
 ## 🗂️ **Project Structure**
 
-```
+```text
 SparkleClean-Website/
 ├── Frontend/                    # React.js Frontend Application
 │   ├── public/                 # Static Assets
@@ -174,6 +183,7 @@ SparkleClean-Website/
 ## 🔧 **Key Features Implemented**
 
 ### **🔐 Authentication & Authorization:**
+
 - **User Registration** with email validation
 - **Secure Login** with JWT tokens
 - **Password Hashing** using bcryptjs
@@ -182,6 +192,7 @@ SparkleClean-Website/
 - **Session Management** with automatic logout
 
 ### **📅 Booking Management:**
+
 - **Service Selection** from available options
 - **Date & Time Scheduling** with calendar interface
 - **Real-Time Availability** checking
@@ -190,6 +201,7 @@ SparkleClean-Website/
 - **Contact Information** management
 
 ### **💳 Payment Processing:**
+
 - **Secure Payment Forms** with validation
 - **Credit Card Processing** simulation
 - **Payment Confirmation** system
@@ -197,6 +209,7 @@ SparkleClean-Website/
 - **Receipt Generation** and storage
 
 ### **👨‍💼 Admin Dashboard:**
+
 - **User Management** (view, edit, delete users)
 - **Booking Oversight** (approve, reject, update status)
 - **Service Management** (add, edit, remove services)
@@ -204,6 +217,7 @@ SparkleClean-Website/
 - **System Configuration** options
 
 ### **📱 User Interface:**
+
 - **Responsive Design** (mobile, tablet, desktop)
 - **Modern UI/UX** with clean aesthetics
 - **Interactive Components** (forms, buttons, modals)
@@ -215,7 +229,8 @@ SparkleClean-Website/
 ## 🌐 **Cloud Deployment Architecture**
 
 ### **AWS Infrastructure:**
-```
+
+```text
 Internet
     ↓
 CloudFront (CDN + HTTPS)
@@ -228,6 +243,7 @@ RDS MySQL (Database)
 ```
 
 ### **Deployment Components:**
+
 | Service | Purpose | Configuration |
 |---------|---------|---------------|
 | **AWS S3** | Frontend Hosting | Static website hosting with error page routing |
@@ -236,8 +252,9 @@ RDS MySQL (Database)
 | **AWS RDS** | Database | MySQL instance with automated backups |
 
 ### **Production URLs:**
-- **Frontend**: https://d7nbjem0ljy9c.cloudfront.net
-- **Backend API**: http://sparkle-backend-env.eba-irgimytm.ap-southeast-1.elasticbeanstalk.com/api
+
+- **Frontend**: <https://d7nbjem0ljy9c.cloudfront.net>
+- **Backend API**: <http://sparkle-backend-env.eba-irgimytm.ap-southeast-1.elasticbeanstalk.com/api>
 - **Database**: sparkleclean-db.cr2qi464cj02.ap-southeast-1.rds.amazonaws.com
 
 ---
@@ -245,6 +262,10 @@ RDS MySQL (Database)
 ## 🗄️ **Database Design**
 
 ### **Entity Relationship Diagram:**
+
+```text
+```
+
 ```
 Users (1) ←→ (N) Bookings (N) ←→ (1) Services
   ↓                ↓
@@ -256,6 +277,7 @@ Reviews (N)    Payments (1)
 ### **Table Structures:**
 
 #### **Users Table:**
+
 ```sql
 CREATE TABLE users (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -271,6 +293,7 @@ CREATE TABLE users (
 ```
 
 #### **Services Table:**
+
 ```sql
 CREATE TABLE services (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -285,6 +308,7 @@ CREATE TABLE services (
 ```
 
 #### **Bookings Table:**
+
 ```sql
 CREATE TABLE bookings (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -307,6 +331,7 @@ CREATE TABLE bookings (
 ## 🔒 **Security Implementation**
 
 ### **Frontend Security:**
+
 - **Input Validation** on all forms
 - **XSS Prevention** through React's built-in protections
 - **HTTPS Enforcement** via CloudFront
@@ -314,6 +339,7 @@ CREATE TABLE bookings (
 - **Token Storage** in secure storage mechanisms
 
 ### **Backend Security:**
+
 - **CORS Configuration** for cross-origin requests
 - **Rate Limiting** to prevent abuse
 - **JWT Authentication** with expiration
@@ -322,6 +348,7 @@ CREATE TABLE bookings (
 - **Security Headers** (HELMET middleware)
 
 ### **Database Security:**
+
 - **Encrypted Connections** (SSL/TLS)
 - **Access Control** with IAM roles
 - **Automated Backups** with point-in-time recovery
@@ -333,6 +360,7 @@ CREATE TABLE bookings (
 ## 🧪 **Testing & Quality Assurance**
 
 ### **Testing Strategies:**
+
 - **Manual Testing** of all user flows
 - **Cross-Browser Compatibility** testing
 - **Responsive Design** testing across devices
@@ -340,6 +368,7 @@ CREATE TABLE bookings (
 - **Security Validation** of authentication flows
 
 ### **Quality Metrics:**
+
 - **Code Organization** with modular architecture
 - **Error Handling** throughout the application
 - **User Experience** optimization
@@ -351,6 +380,7 @@ CREATE TABLE bookings (
 ## 📊 **Performance Optimizations**
 
 ### **Frontend Optimizations:**
+
 - **Code Splitting** for faster initial load
 - **Image Optimization** and lazy loading
 - **Bundle Size Minimization** through tree shaking
@@ -358,6 +388,7 @@ CREATE TABLE bookings (
 - **CDN Delivery** via CloudFront
 
 ### **Backend Optimizations:**
+
 - **Database Indexing** for faster queries
 - **Connection Pooling** for database efficiency
 - **Compression** for API responses
@@ -369,6 +400,7 @@ CREATE TABLE bookings (
 ## 🚀 **Deployment Process**
 
 ### **CI/CD Pipeline:**
+
 1. **Development** → Local testing and validation
 2. **Build Process** → npm run build for production
 3. **Frontend Deployment** → Upload to S3 bucket
@@ -378,7 +410,11 @@ CREATE TABLE bookings (
 7. **CDN Invalidation** → Clear CloudFront cache
 
 ### **Environment Configuration:**
-```
+
+```text
+### **Environment Configuration:**
+
+```text
 Development:
 - Frontend: http://localhost:3000
 - Backend: http://localhost:5001
@@ -390,11 +426,10 @@ Production:
 - Database: AWS RDS MySQL
 ```
 
----
-
 ## 📈 **Project Metrics & Results**
 
 ### **Technical Achievements:**
+
 - ✅ **100% Functional** booking system
 - ✅ **Secure Authentication** with JWT
 - ✅ **Responsive Design** across all devices
@@ -403,6 +438,7 @@ Production:
 - ✅ **Admin Management** capabilities
 
 ### **User Experience:**
+
 - ✅ **Intuitive Interface** with modern design
 - ✅ **Fast Loading Times** (< 3 seconds)
 - ✅ **Mobile Optimization** for on-the-go access
@@ -410,6 +446,7 @@ Production:
 - ✅ **Accessibility** features implemented
 
 ### **Business Value:**
+
 - ✅ **Automated Booking** reduces manual processes
 - ✅ **Customer Self-Service** improves satisfaction
 - ✅ **Admin Efficiency** through centralized management
@@ -421,6 +458,7 @@ Production:
 ## 🔮 **Future Enhancements**
 
 ### **Planned Features:**
+
 - **Real-time Chat** support system
 - **Mobile App** development (React Native)
 - **Advanced Analytics** and reporting
@@ -429,6 +467,7 @@ Production:
 - **Multi-language Support** for international users
 
 ### **Technical Improvements:**
+
 - **Automated Testing** implementation (Jest, Cypress)
 - **Docker Containerization** for consistent deployment
 - **Microservices Architecture** for better scalability
@@ -440,6 +479,7 @@ Production:
 ## 🏆 **Learning Outcomes & Skills Demonstrated**
 
 ### **Technical Skills:**
+
 - **Full-Stack Development** with modern technologies
 - **Cloud Architecture** design and implementation
 - **Database Design** and optimization
@@ -448,6 +488,7 @@ Production:
 - **DevOps** and deployment automation
 
 ### **Soft Skills:**
+
 - **Project Management** and timeline adherence
 - **Problem Solving** and debugging capabilities
 - **Documentation** and technical writing
@@ -459,9 +500,10 @@ Production:
 ## 📞 **Project Information**
 
 **Project Repository**: Private GitHub Repository  
-**Live Demo**: https://d7nbjem0ljy9c.cloudfront.net  
-**Test Credentials**: 
-- Email: admin@sparkleclean.com
+**Live Demo**: <https://d7nbjem0ljy9c.cloudfront.net>  
+**Test Credentials**:
+
+- Email: <admin@sparkleclean.com>
 - Password: admin123
 
 **Development Period**: Complete Development Cycle  
@@ -471,4 +513,4 @@ Production:
 
 ---
 
-*This project demonstrates a complete understanding of modern web development practices, cloud deployment, and full-stack application architecture.* 
+*This project demonstrates a complete understanding of modern web development practices, cloud deployment, and full-stack application architecture.*

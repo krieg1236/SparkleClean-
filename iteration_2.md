@@ -1,18 +1,18 @@
-#  Iteration 2 Board – *MyClean Project*
+# Iteration 2 Board – *MyClean Project*
 
 📅 **Start Date:** 3 July 2025  
 📅 **End Date:** 1 August 2025 *(Completed in Week 9)*
 
 ---
 
-##  Checklist
+## Checklist
 
 - [x] GitHub entry timestamps
 - [x] User stories are correct (see textbook p.39)
 
 ---
 
-##  Team Setup & Capacity
+## Team Setup & Capacity
 
 - 👥 **Number of developers:** 4  
 - ⏳ **Iteration Duration:** 4 weeks (Week 6–Week 9)  
@@ -24,7 +24,7 @@
 
 ---
 
-##  User Stories / Tasks (Iteration 2)
+## User Stories / Tasks (Iteration 2)
 
 | ID | Task                                  | Link                                                                 | Priority | Estimate | Status     |
 |----|---------------------------------------|-----------------------------------------------------------------------|----------|----------|------------|
@@ -37,7 +37,7 @@
 
 ---
 
-##  In Progress (midpoint)
+## In Progress (midpoint)
 
 | Task | Developer | Start Date |
 |------|-----------|------------|
@@ -46,7 +46,7 @@
 
 ---
 
-##  Completed
+## Completed
 
 | Task | Developer | Date Completed |
 |------|-----------|----------------|
@@ -59,7 +59,7 @@
 
 ---
 
-##  Burn Down Chart – Estimated Remaining Work (Week 6–9)
+## Burn Down Chart – Estimated Remaining Work (Week 6–9)
 
 | Week | Sprint Week | Days Remaining |
 |------|-------------|----------------|
@@ -72,7 +72,7 @@
 
 ---
 
-##  Velocity Chart – Days Completed Each Week (Week 6–9)
+## Velocity Chart – Days Completed Each Week (Week 6–9)
 
 | Week | Tasks Completed            | Days Done |
 |------|----------------------------|-----------|
@@ -85,7 +85,7 @@
 
 ---
 
-##  Actual Velocity
+## Actual Velocity
 
 - **Tasks Completed:** 6  
 - **Estimated Effort Completed:** 21 days  

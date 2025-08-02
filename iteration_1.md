@@ -1,20 +1,20 @@
-# Actual iteration-1 board, (see chapters 3 and 4), add your start and end dates 
+# Actual iteration-1 board, (see chapters 3 and 4), add your start and end dates
 
-#  Iteration 1 Board – *MyClean Project*
+## Iteration 1 Board – *MyClean Project*
 
 📅 **Start Date:** 29 May 2025  
 📅 **End Date:** 2 July 2025 *(Completed)*
 
 ---
 
-##  Checklist
+## Checklist
 
 - [x] GitHub entry timestamps
 - [x] User stories are correct (see textbook p.39)
 
 ---
 
-##  Team Setup & Capacity
+## Team Setup & Capacity
 
 - 👥 **Number of developers:** 4  
 - ⏳ **Iteration Length:** 25 workdays (5 weeks)  
@@ -26,7 +26,7 @@
 
 ---
 
-##  User Stories / Tasks (Iteration 1)
+## User Stories / Tasks (Iteration 1)
 
 | ID | Task                                          | Priority | Estimate | Status        |
 |----|-----------------------------------------------|----------|----------|---------------|
@@ -38,7 +38,7 @@
 
 ---
 
-##  In Progress (midpoint snapshot)
+## In Progress (midpoint snapshot)
 
 | Task | Developer | Start Date |
 |------|-----------|------------|
@@ -47,7 +47,7 @@
 
 ---
 
-##  Completed Tasks
+## Completed Tasks
 
 | Task ID | Developer | Date Completed |
 |---------|-----------|----------------|
@@ -59,7 +59,7 @@
 
 ---
 
-##  Burn Down Chart (Estimated Work Remaining)
+## Burn Down Chart (Estimated Work Remaining)
 
 | Week | Date Range         | Days Remaining |
 |------|--------------------|----------------|
@@ -69,13 +69,13 @@
 | W4   | 19 June – 23 June  | 6              |
 | W5   | 26 June – 2 July   | 0              |
 
->  *All tasks were completed by 2 July 2025.*
+> *All tasks were completed by 2 July 2025.*
 
 ![Burn Down Chart](./charts/burn_down_chart.png)
 
 ---
 
-##  Velocity Chart (Cumulative Work Done per Week)
+## Velocity Chart (Cumulative Work Done per Week)
 
 | Week | Tasks Completed                      | Cumulative Days Done |
 |------|--------------------------------------|-----------------------|
@@ -90,7 +90,7 @@
 
 ---
 
-##  Actual Velocity
+## Actual Velocity
 
 - **Tasks Completed:** 5  
 - **Estimated Effort Completed:** 16 days  
@@ -98,4 +98,3 @@
   `4 devs * 5 tasks * 0.9 = 18 days`
 
 ---
-

@@ -1,18 +1,22 @@
 # SparkleClean – Smart Cleaning Service Booking and Management Platform with Cloud Integration
 
 ## Project Overview
+
 SparkleClean is a booking management application designed to help individual cleaners and cleaning companies manage their appointments, payments, and client communication efficiently. It also provides customers with a user-friendly platform to easily book, track, and review cleaning services.
 
 ## Team
 
 It is recommended to complete this assignment in a group of 2-4 students.
+
 1. Min Khant
 2. Khun Pyae Heinn
 3. Naing Phone Pyae
 4. Nang Kaung Shan Kham
 
-# Project planning BEFORE iteration-1, (see chapters 1–3)
+## Project planning BEFORE iteration-1, (see chapters 1–3)
+
 Checklist/TODOs:
+
 * Update the following during each week prac session
 * GitHub entry timestamp is BEFORE the iteration-1
 * User stories are correct: see p39
@@ -23,7 +27,9 @@ Checklist/TODOs:
 Total: YY days
 
 ## Week 1  
+
 ### Project Goals  
+
 The goal of the **SparkleClean** project is to design and implement a cloud-powered platform that enables customers to easily book cleaning services and allows service providers to efficiently manage appointments, payments, and customer relationships. The platform will be accessible via both web and mobile devices, delivering robust and intuitive functionality tailored for both user groups.
 
 ---
@@ -41,25 +47,25 @@ The goal of the **SparkleClean** project is to design and implement a cloud-powe
 
 4. **Service Provider Dashboard**  
    Cleaners and cleaning companies will access a management dashboard featuring:  
-   - Booking history  
-   - Earnings reports  
-   - Client reviews  
-   - Profile customization (services offered, pricing, availability)
+   * Booking history  
+   * Earnings reports  
+   * Client reviews  
+   * Profile customization (services offered, pricing, availability)
 
 5. **End-User Portal**  
    Clients will be able to:  
-   - Book one-time or recurring cleaning services  
-   - Rate and review service providers  
-   - Receive real-time appointment updates and reminders  
-   - View past bookings and payment history
+   * Book one-time or recurring cleaning services  
+   * Rate and review service providers  
+   * Receive real-time appointment updates and reminders  
+   * View past bookings and payment history
 
 6. **In-App Messaging and Notifications**  
    Built-in messaging will facilitate communication between clients and providers regarding appointment details, custom requests, or rescheduling. Notifications via email or push alerts will inform users of confirmations, changes, and promotions.
 
 7. **Unique Selling Points (USP)**  
-   - **Smart Matching System:** AI-based algorithms will match users with providers based on location, availability, service type, and ratings.  
-   - **Eco-Friendly Tagging:** Providers can label themselves as eco-friendly to attract environmentally conscious customers.  
-   - **Subscription Plans:** Users can subscribe to regular cleaning services (e.g., weekly, monthly) with discounted rates.
+   * **Smart Matching System:** AI-based algorithms will match users with providers based on location, availability, service type, and ratings.  
+   * **Eco-Friendly Tagging:** Providers can label themselves as eco-friendly to attract environmentally conscious customers.  
+   * **Subscription Plans:** Users can subscribe to regular cleaning services (e.g., weekly, monthly) with discounted rates.
 
 8. **Analytics and Reporting**  
    Service providers will have access to analytical tools that display trends in client behavior, peak booking times, and earnings over time, aiding in business planning and optimization.
@@ -121,12 +127,14 @@ In case of limited resources, these features can be deprioritized:
 
 ---
 
-# Actual iterations
+## Actual iterations
+
 1. [Iteration-1](./iteration_1.md)  
 2. [Iteration-2](./iteration_2.md)  
 
 ---
 
 ## How to edit this: test-2025
+
 * Option-1 (tested and worked ok): PyCharm supports editing of these .md files. Then you need to push to the main branch or make a pull request.  
 * Option-2 (tested ok): Edit and commit it directly on GitHub. Then any local repo copies will need to be "updated".
