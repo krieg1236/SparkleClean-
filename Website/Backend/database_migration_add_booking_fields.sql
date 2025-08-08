@@ -1,10 +1,13 @@
 -- Add new fields to bookings table
 ALTER TABLE bookings
-ADD COLUMN address TEXT,
-ADD COLUMN special_instructions TEXT,
-ADD COLUMN contact_phone VARCHAR(20);
+ADD address TEXT;
+ALTER TABLE bookings
+ADD special_instructions TEXT;
+ALTER TABLE bookings
+ADD contact_phone VARCHAR(20);
 
 -- Add new fields to payments table
 ALTER TABLE payments
-ADD COLUMN cardholder_name VARCHAR(255),
-ADD COLUMN email VARCHAR(255);
+ADD cardholder_name VARCHAR(255);
+ALTER TABLE payments
+ADD email VARCHAR(255);
