@@ -8,10 +8,30 @@ SparkleClean is a booking management application designed to help individual cle
 
 It is recommended to complete this assignment in a group of 2-4 students.
 
-1. Min Khant
-2. Khun Pyae Heinn
-3. Naing Phone Pyae
-4. Nang Kaung Shan Kham
+## Team Roles
+
+1. **Min Khant** – Project Manager & Frontend Developer  
+   * Oversees project timelines and coordinates team activities  
+   * Designs and implements user interface features  
+   * Ensures alignment between design and development  
+
+2. **Khun Pyae Heinn** – Backend Developer, Database Support, API Integration & Deployment Manager  
+   * Designs and develops backend logic and architecture  
+   * Builds and maintains RESTful APIs for frontend-backend communication  
+   * Works on database integration and query optimization  
+   * Manages server configuration and deployment processes  
+   * Ensures backend scalability, security, and performance  
+
+3. **Naing Phone Pyae** – Database Administrator & Backend Developer  
+   * Designs and manages the project database  
+   * Optimizes queries for efficiency and performance  
+   * Ensures data integrity and supports backend API integration  
+
+4. **Nang Kaung Shan Kham** – Quality Assurance & Documentation Lead  
+   * Tests application functionality and identifies bugs  
+   * Ensures the application meets quality standards  
+   * Prepares and maintains project documentation
+
 
 ## Project planning BEFORE iteration-1, (see chapters 1–3)
 
