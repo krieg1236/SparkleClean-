@@ -131,7 +131,7 @@ In case of limited resources, these features can be deprioritized:
 
 1. [Iteration-1](./iteration_1.md)  
 2. [Iteration-2](./iteration_2.md)  
-
+3. [Prototype](https://www.figma.com/design/eTyLwa7dnnsywKFLknzEiD/SparkleClean?node-id=0-1&t=Lex0tvPuIsDSWp3B-1)
 ---
 
 ## How to edit this: test-2025
